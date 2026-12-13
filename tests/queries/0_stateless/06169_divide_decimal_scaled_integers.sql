@@ -44,3 +44,10 @@ FROM (SELECT arrayJoin([low + toInt128(8), low]) AS d);
 -- Cancel all 38 digits. The second dividend reaches the cutoff for the 128-bit path.
 SELECT divideDecimal(x, toDecimal128(toInt128('100000000000000000000000000000000000000'), 0), 57)
 FROM (SELECT arrayJoin([toDecimal128('9999999999999999999', 0), toDecimal128('10000000000000000000', 0)]) AS x);
+
+-- Both columns vary. At shift 30, the first divisor has eleven trailing zeros and the second has ten.
+SELECT divideDecimal(a, b)
+FROM values('a Decimal128(10), b Decimal128(20)',
+    ('3', '2.000000001'),
+    ('-5', '2.0000000001'),
+    ('7', '-2.5'));
